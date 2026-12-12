@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Spec"
+  short_description: "把已对齐的对话合成为本地规格文件，零二次访谈"
+policy:
+  allow_implicit_invocation: false

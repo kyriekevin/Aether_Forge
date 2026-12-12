@@ -1,0 +1,5 @@
+interface:
+  display_name: "Bro"
+  short_description: "三节大白话刹车：现在在哪、重讲、待拍板"
+policy:
+  allow_implicit_invocation: false

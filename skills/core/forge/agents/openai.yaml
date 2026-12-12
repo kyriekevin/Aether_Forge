@@ -1,0 +1,5 @@
+interface:
+  display_name: "Forge"
+  short_description: "任务分流与阶段边界路由器，给出路径选择与下一个边界动作"
+policy:
+  allow_implicit_invocation: false

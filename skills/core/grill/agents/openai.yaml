@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill"
+  short_description: "按决策树前沿逐轮提问并同步维护 GLOSSARY"
+policy:
+  allow_implicit_invocation: false

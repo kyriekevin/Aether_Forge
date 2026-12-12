@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reframe"
+  short_description: "用行业精确术语与邻近学科解法重写模糊需求"
+policy:
+  allow_implicit_invocation: false

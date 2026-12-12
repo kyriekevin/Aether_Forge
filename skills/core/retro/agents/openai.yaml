@@ -1,0 +1,5 @@
+interface:
+  display_name: "Retro"
+  short_description: "六个月过滤门与四级防呆阶梯的会话复盘"
+policy:
+  allow_implicit_invocation: false

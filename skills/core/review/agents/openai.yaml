@@ -1,0 +1,5 @@
+interface:
+  display_name: "Review"
+  short_description: "Spec 轴与标准/注释洁癖轴并行的双 Agent 审查"
+policy:
+  allow_implicit_invocation: false

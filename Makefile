@@ -3,8 +3,9 @@
 verify:
 	python3 -B scripts/validate_repo.py
 	python3 -B -m unittest discover -s tests -v
-	bash -n scripts/install.sh scripts/sync-upstream.sh .githooks/pre-commit .githooks/pre-push
+	for f in scripts/install.sh scripts/sync-upstream.sh .githooks/pre-commit .githooks/pre-push; do bash -n "$$f" || exit 1; done
 	git diff --check
+	git diff --cached --check
 
 install-work:
 	./scripts/install.sh --profile work
@@ -16,4 +17,4 @@ status:
 	./scripts/install.sh --status
 
 sync-upstream:
-	./scripts/sync-upstream.sh
+	./scripts/sync-upstream.sh --all

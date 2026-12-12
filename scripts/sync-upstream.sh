@@ -11,6 +11,7 @@ usage() {
   ./scripts/sync-upstream.sh --list        列出已登记上游
   ./scripts/sync-upstream.sh --check       离线校验 sources.json
   ./scripts/sync-upstream.sh <source-id>   浅拉取到 upstream/.cache/<id>
+  ./scripts/sync-upstream.sh --all         拉取全部已登记源
   ./scripts/sync-upstream.sh               无参数时执行 --list
 EOF
 }
@@ -27,11 +28,25 @@ for item in data:
 PY
 }
 
-check_sources() {
+list_ids() {
   python3 -B - "$SOURCES" <<'PY'
 import json
 import sys
 
+with open(sys.argv[1], encoding="utf-8") as handle:
+    data = json.load(handle)
+for item in data:
+    print(item["id"])
+PY
+}
+
+check_sources() {
+  python3 -B - "$SOURCES" <<'PY'
+import json
+import re
+import sys
+
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 path = sys.argv[1]
 try:
     with open(path, encoding="utf-8") as handle:
@@ -58,6 +73,10 @@ for index, item in enumerate(data):
             errors.append(f"{path}:[{index}].{key}: missing or empty -> Fix: add a non-empty string '{key}'")
     ident = item.get("id")
     if isinstance(ident, str):
+        if not ID_RE.match(ident):
+            errors.append(
+                f"{path}:[{index}].id: invalid id '{ident}' -> Fix: use ^[a-z0-9][a-z0-9_-]{{0,31}}$ (no slashes or dots)"
+            )
         if ident in seen:
             errors.append(f"{path}:[{index}].id: duplicate id '{ident}' -> Fix: give every source a unique id")
         seen.add(ident)
@@ -92,14 +111,20 @@ fetch_source() {
   branch="$(source_field "$ident" branch)"
   sparse="$(source_field "$ident" sparse_path)"
   cache="$CACHE_ROOT/$ident"
+  if [ -L "$cache" ]; then
+    echo "ERROR: cache path $cache is a symlink; refusing to follow it" >&2
+    exit 3
+  fi
   mkdir -p "$CACHE_ROOT"
 
   if [ -d "$cache/.git" ]; then
-    git -C "$cache" fetch --depth 1 origin "$branch"
+    git -C "$cache" remote set-url origin "$repo"
+    git -C "$cache" sparse-checkout set "$sparse"
+    git -C "$cache" fetch --depth 20 origin "$branch"
     git -C "$cache" checkout --quiet FETCH_HEAD
   else
     rm -rf "$cache"
-    git clone --depth 1 --filter=blob:none --sparse --branch "$branch" "$repo" "$cache"
+    git clone --depth 20 --filter=blob:none --sparse --branch "$branch" "$repo" "$cache"
     git -C "$cache" sparse-checkout set "$sparse"
   fi
 
@@ -125,6 +150,11 @@ if [ "$#" -eq 0 ]; then
   set -- --list
 fi
 
+if [ "$#" -gt 1 ]; then
+  echo "ERROR: too many arguments; pass at most one source id or flag (see --help)" >&2
+  exit 2
+fi
+
 case "$1" in
   --help | -h) usage ;;
   --list)
@@ -132,11 +162,18 @@ case "$1" in
     list_sources
     ;;
   --check) check_sources ;;
+  --all)
+    check_sources
+    while IFS= read -r ident; do
+      if [ -n "$ident" ]; then fetch_source "$ident"; fi
+    done < <(list_ids)
+    ;;
   -*)
     echo "ERROR: unknown flag '$1' (see --help)" >&2
     exit 2
     ;;
   *)
+    check_sources
     fetch_source "$1"
     ;;
 esac

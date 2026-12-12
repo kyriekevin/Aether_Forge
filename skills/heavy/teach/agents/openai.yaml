@@ -1,0 +1,5 @@
+interface:
+  display_name: "Teach"
+  short_description: "并行 how/why 取证后用平实语言与递进图讲懂"
+policy:
+  allow_implicit_invocation: false

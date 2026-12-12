@@ -1,0 +1,5 @@
+interface:
+  display_name: "No Prose"
+  short_description: "面向 Agent 文档的字节盘点、减法与门禁化"
+policy:
+  allow_implicit_invocation: false

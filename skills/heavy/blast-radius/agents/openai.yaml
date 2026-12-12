@@ -1,0 +1,5 @@
+interface:
+  display_name: "Blast Radius"
+  short_description: "穿透 grep 的影响面分析与五级证据阶梯"
+policy:
+  allow_implicit_invocation: false

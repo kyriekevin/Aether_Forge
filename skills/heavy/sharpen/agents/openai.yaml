@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "回答四个专家盲区问题并重写更深的执行提示词"
+policy:
+  allow_implicit_invocation: false

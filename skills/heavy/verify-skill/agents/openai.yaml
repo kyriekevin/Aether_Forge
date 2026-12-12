@@ -1,0 +1,5 @@
+interface:
+  display_name: "Verify Skill"
+  short_description: "生成或维护项目本地 verify-<app> 端到端验证技能"
+policy:
+  allow_implicit_invocation: false

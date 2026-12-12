@@ -1,0 +1,5 @@
+interface:
+  display_name: "Improve Arch"
+  short_description: "删除测试与 seam 分析驱动的可视图架构报告"
+policy:
+  allow_implicit_invocation: false

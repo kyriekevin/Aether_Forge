@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import shutil
 import subprocess
@@ -145,6 +146,23 @@ class ValidateRepoTest(RepoStateTest):
 
         self.assert_rejected(mutate, "personal or machine-specific value")
 
+    def test_rejects_invalid_upstream_id(self) -> None:
+        def mutate(repo: Path) -> None:
+            path = repo / "upstream" / "sources.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data[0]["id"] = "../" + "bad"
+            path.write_text(json.dumps(data), encoding="utf-8")
+
+        self.assert_rejected(mutate, "invalid source id")
+
+    def test_rejects_flow_style_frontmatter(self) -> None:
+        def mutate(repo: Path) -> None:
+            path = repo / "skills" / "core" / "bro" / "SKILL.md"
+            text = path.read_text(encoding="utf-8").replace("name: bro\n", "name: bro\ntags: [a, b]\n", 1)
+            path.write_text(text, encoding="utf-8")
+
+        self.assert_rejected(mutate, "flow-style")
+
     def test_rejects_local_username_leak(self) -> None:
         spec = importlib.util.spec_from_file_location("validate_repo_probe", REPO_ROOT / "scripts" / "validate_repo.py")
         module = importlib.util.module_from_spec(spec)
@@ -251,6 +269,28 @@ class InstallerTest(RepoStateTest):
                 self.assertEqual(self.skill_names(harness), ["ai-principles"], harness)
                 target = Path(os.readlink(harness / "ai-principles")).resolve()
                 self.assertEqual(target, (REPO_ROOT / "skills" / "base" / "ai-principles").resolve())
+
+    def test_studio_mounts_antigravity_ide_companion_lean(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            home = self.make_home(Path(tmp))
+            (home / ".gemini" / "antigravity").mkdir(parents=True)
+            result = self.install(home, "--profile", "studio")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            harness = home / ".gemini" / "antigravity" / "skills"
+            self.assertEqual(self.skill_names(harness), ["ai-principles"])
+
+    def test_dry_run_previews_hook_activation_when_target_is_home(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            home = self.make_home(Path(tmp))
+            env = dict(os.environ)
+            env["HOME"] = str(home)
+            env["AETHER_FORGE_STATE_DIR"] = str(home / ".forge-state")
+            result = run(
+                ["bash", str(INSTALL), "--target-home", str(home), "--profile", "studio", "--dry-run"],
+                env=env,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("WOULD ACTIVATE HOOKS", result.stdout)
 
     def test_third_party_skills_untouched(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -372,6 +412,24 @@ class SyncUpstreamTest(unittest.TestCase):
         result = run(["bash", str(SYNC), "--check"])
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("valid", result.stdout)
+
+    def test_rejects_extra_arguments(self) -> None:
+        result = run(["bash", str(SYNC), "--list", "extra"])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("too many arguments", result.stderr)
+
+    def test_check_rejects_invalid_id_in_copy(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            shutil.copytree(REPO_ROOT, repo, ignore=IGNORE)
+            path = repo / "upstream" / "sources.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data[0]["id"] = "../" + "bad"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            result = run(["bash", str(repo / "scripts" / "sync-upstream.sh"), "--check"])
+            output = result.stdout + result.stderr
+            self.assertNotEqual(result.returncode, 0, output)
+            self.assertIn("invalid id", output)
 
 
 if __name__ == "__main__":

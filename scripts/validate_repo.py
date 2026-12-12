@@ -61,6 +61,7 @@ ALLOWED_COMMIT_EMAILS = (
     re.compile(r"^[^@\s]+@users\.noreply\.github\.com$", re.IGNORECASE),
     re.compile(r"^noreply@(?:github|anthropic)\.com$", re.IGNORECASE),
 )
+SOURCE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 
 ERRORS: list[str] = []
 
@@ -110,6 +111,10 @@ def parse_scalar(raw: str) -> str:
         if len(raw) < 2 or not raw.endswith("'"):
             raise ValueError("unterminated single-quoted value")
         return raw[1:-1].replace("''", "'")
+    if raw.startswith(("[", "{")):
+        raise ValueError("unquoted flow-style value starting with '[' or '{'")
+    if " #" in raw:
+        raise ValueError("unquoted inline comment (' #')")
     if ": " in raw:
         raise ValueError("unquoted value contains ': ' which YAML reads as a nested mapping")
     return raw
@@ -259,6 +264,13 @@ def check_links() -> None:
 
 
 def check_catalog() -> None:
+    seen: dict[str, str] = {}
+    for layer, directory in skill_dirs():
+        name = directory.name
+        if name in seen:
+            err(directory, "name", f"skill name '{name}' is duplicated across layers", "rename one directory so all 20 names are globally unique")
+        else:
+            seen[name] = layer
     docs = [REPO_ROOT / "README.md", REPO_ROOT / "skills" / "core" / "forge" / "SKILL.md", REPO_ROOT / "upstream" / "README.md"]
     names = [directory.name for _layer, directory in skill_dirs()]
     for path in docs:
@@ -267,7 +279,7 @@ def check_catalog() -> None:
             continue
         text = read_text(path)
         for name in names:
-            if name not in text:
+            if not re.search(rf"\b{re.escape(name)}\b", text):
                 err(path, "catalog", f"skill '{name}' is not named here", f"add '{name}' to the catalog in {rel(path)}")
 
 
@@ -429,6 +441,7 @@ def check_governance() -> None:
         err(sources, "$", "sources.json must be a non-empty JSON list", "wrap the sources in a non-empty array")
         return
     required = ("id", "repo", "branch", "sparse_path", "description")
+    seen_ids: set[str] = set()
     for index, item in enumerate(data):
         if not isinstance(item, dict):
             err(sources, f"[{index}]", "source entry is not an object", "write each source as a JSON object")
@@ -436,6 +449,13 @@ def check_governance() -> None:
         for key in required:
             if not isinstance(item.get(key), str) or not item.get(key).strip():
                 err(sources, f"[{index}].{key}", f"missing or empty '{key}'", f"add a non-empty string '{key}' to source #{index + 1}")
+        ident = item.get("id")
+        if isinstance(ident, str) and ident.strip():
+            if not SOURCE_ID_RE.match(ident):
+                err(sources, f"[{index}].id", f"invalid source id '{ident}'", "use ^[a-z0-9][a-z0-9_-]{0,31}$ (lowercase, no slashes or dots)")
+            if ident in seen_ids:
+                err(sources, f"[{index}].id", f"duplicate source id '{ident}'", "give every source a unique id")
+            seen_ids.add(ident)
 
 
 CHECKS = (

@@ -1,0 +1,7 @@
+upstream/.cache/
+.enabled-heavy
+.last-profile
+.scratch/
+__pycache__/
+*.pyc
+.DS_Store

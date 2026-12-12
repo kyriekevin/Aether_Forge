@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate PR title (English Conventional Commits)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! printf '%s' "$PR_TITLE" | grep -Eq '^[a-z]+(\([a-z0-9._-]+\))?!?: [^ ].*$'; then
+            echo "PR title must look like: type(scope): subject -> Fix: rewrite the title in English Conventional Commits." >&2
+            exit 1
+          fi
+          if printf '%s' "$PR_TITLE" | LC_ALL=C grep -q '[^ -~]'; then
+            echo "PR title must be ASCII English -> Fix: replace non-English characters in the title." >&2
+            exit 1
+          fi
+
+      - name: Audit commit emails (public repo no-reply gate)
+        run: |
+          allowed='^([^@[:space:]]+@users\.noreply\.github\.com|noreply@(github|anthropic)\.com)$'
+          count="$(git log --format='%ae%n%ce' | grep -Ev "$allowed" | grep -c . || true)"
+          if [ "$count" -gt 0 ]; then
+            echo "Found $count commit author/committer email(s) outside the allowed no-reply set." >&2
+            echo "Values are redacted here; run make verify locally for details." >&2
+            echo "Fix: git config user.email '<id>+<user>@users.noreply.github.com' and re-author the commits." >&2
+            exit 1
+          fi
+
+      - name: make verify
+        run: make verify

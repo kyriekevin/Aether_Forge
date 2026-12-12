@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pstack",
+    "repo": "https://github.com/cursor/plugins.git",
+    "branch": "main",
+    "sparse_path": "pstack",
+    "description": "Lauren Tan (poteto) engineering skills and 24 principles"
+  },
+  {
+    "id": "mattpocock",
+    "repo": "https://github.com/mattpocock/skills.git",
+    "branch": "main",
+    "sparse_path": ".",
+    "description": "Matt Pocock composable engineering and domain-modeling skills"
+  }
+]

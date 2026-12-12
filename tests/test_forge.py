@@ -292,6 +292,25 @@ class InstallerTest(RepoStateTest):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("WOULD ACTIVATE HOOKS", result.stdout)
 
+    def test_non_dry_run_activates_hooks_for_real_home(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            shutil.copytree(REPO_ROOT, repo, ignore=IGNORE)
+            self.assertEqual(run(["git", "init", "-b", "main"], cwd=repo).returncode, 0)
+            home = tmp_path / "home"
+            home.mkdir()
+            env = dict(os.environ)
+            env["HOME"] = str(home)
+            env["AETHER_FORGE_STATE_DIR"] = str(home / ".forge-state")
+            result = run(
+                ["bash", str(repo / "scripts" / "install.sh"), "--target-home", str(home), "--profile", "studio"],
+                env=env,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            hooks = run(["git", "-C", str(repo), "config", "--get", "core.hooksPath"])
+            self.assertEqual(hooks.stdout.strip(), ".githooks")
+
     def test_third_party_skills_untouched(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -417,6 +436,23 @@ class SyncUpstreamTest(unittest.TestCase):
         result = run(["bash", str(SYNC), "--list", "extra"])
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("too many arguments", result.stderr)
+
+    def test_rejects_symlink_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            shutil.copytree(REPO_ROOT, repo, ignore=IGNORE)
+            path = repo / "upstream" / "sources.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data[0].update({"id": "probe", "repo": "https://example.invalid/x.git", "sparse_path": "."})
+            path.write_text(json.dumps(data), encoding="utf-8")
+            cache = repo / "upstream" / ".cache"
+            cache.mkdir()
+            (cache / "probe").symlink_to(tmp_path)
+            result = run(["bash", str(repo / "scripts" / "sync-upstream.sh"), "probe"])
+            output = result.stdout + result.stderr
+            self.assertNotEqual(result.returncode, 0, output)
+            self.assertIn("symlink", output)
 
     def test_check_rejects_invalid_id_in_copy(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

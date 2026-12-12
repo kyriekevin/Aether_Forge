@@ -132,6 +132,9 @@ discover_harnesses() {
   if [ -e "$TARGET_HOME/.gemini/antigravity-cli" ] || [ "$PROFILE" = "work" ]; then
     add_harness "$TARGET_HOME/.gemini/antigravity-cli/skills" companion
   fi
+  if [ -e "$TARGET_HOME/.gemini/antigravity" ]; then
+    add_harness "$TARGET_HOME/.gemini/antigravity/skills" companion
+  fi
   if [ -e "$TARGET_HOME/.gemini" ]; then
     add_harness "$TARGET_HOME/.gemini/skills" companion
   fi
@@ -307,6 +310,18 @@ report_preserved() {
   done
 }
 
+activate_hooks() {
+  [ -d "$REPO_ROOT/.git" ] || return 0
+  [ "$TARGET_HOME" = "$HOME" ] || return 0
+  if [ "$DRY_RUN" -eq 1 ]; then
+    say "WOULD ACTIVATE HOOKS core.hooksPath=.githooks"
+    return 0
+  fi
+  command -v git >/dev/null 2>&1 || return 0
+  git -C "$REPO_ROOT" config core.hooksPath .githooks
+  say "HOOKS core.hooksPath=.githooks"
+}
+
 write_state() {
   local file="$1" content="$2"
   if [ "$DRY_RUN" -eq 1 ]; then
@@ -344,6 +359,7 @@ run_apply() {
   for index in "${!HARNESS_DIRS[@]}"; do
     report_preserved "${HARNESS_DIRS[$index]}"
   done
+  activate_hooks
   write_state "$PROFILE_FILE" "$PROFILE"
 }
 

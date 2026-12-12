@@ -32,6 +32,8 @@ make verify
 
 安装脚本严格幂等：先读现态再 diff，只补差值；`--dry-run` 只打印 `LINK / OK / MIGRATE / PRUNE / WOULD WRITE`，不落任何改动。第三方技能（如 `ego-browser`、`agy-subagent`）永不触碰。
 
+`studio` 模式目录分工：`.claude` 与 `.codex` 挂载 base + core + 已启用 heavy 的全套；`.agents` 与 `.gemini/*` 仅挂 `ai-principles`，保持移动伴随端极简，也避免暂不识别 `disable-model-invocation` 的 Gemini CLI 误触发用户命令。
+
 ## 完整目录（20 个技能）
 
 ### Base Principles（常驻原则路由）

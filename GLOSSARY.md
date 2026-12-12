@@ -4,22 +4,22 @@
 
 ## Base Skill
 
-常驻挂载、模型可自动调用的薄原则路由（`<= 45` 行），只指向按需阅读的参考叶子，不展开长篇规则。
+常驻挂载、模型可自动调用的薄原则路由，只指向按需阅读的参考叶子，不展开长篇规则。
 _Avoid_: global prompt, system rules。
 
 ## Core Skill
 
-每日使用、由用户显式调用的工作流命令（`disable-model-invocation: true`），默认挂载到活跃 harness。
+每日使用、由用户显式调用的工作流命令，默认挂载到活跃 harness。
 _Avoid_: plugin command, workflow macro。
 
 ## Heavy Skill
 
-低频或高仪式感的用户显式调用命令，默认不挂载，直到通过 `.enabled-heavy` 启用或被按需点读。
+低频或高仪式感的用户显式调用命令，默认不挂载，直到被显式启用或被按需点读。
 _Avoid_: optional plugin, archive skill。
 
 ## Profile
 
-具名的 harness 挂载配置（`work` 与 `studio`），决定哪些技能层链接进编码 harness 与伴随 harness 目录。
+具名的 harness 挂载配置（`work` 与 `studio`），决定哪些技能层进入编码 harness 与伴随 harness 目录。
 _Avoid_: environment preset。
 
 ## Context Pointer
@@ -39,5 +39,5 @@ _Avoid_: full questionnaire。
 
 ## Upstream Source
 
-在 `upstream/sources.json` 中声明式登记的外部参考技能仓库，只做只读比对。
+声明式登记的外部参考技能仓库，只做只读比对。
 _Avoid_: vendored dependency。

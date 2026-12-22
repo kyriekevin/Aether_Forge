@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "generated_roots": [
+    "skills/mattpocock",
+    "skills/pstack"
+  ],
+  "overlays": {
+    "poteto-mode": "upstream/overlays/poteto-mode.append.md",
+    "poteto-help": "upstream/overlays/poteto-help.append.md",
+    "to-spec": "upstream/overlays/to-spec-append.md",
+    "to-tickets": "upstream/overlays/to-tickets-append.md"
+  },
+  "sources": [
+    {
+      "id": "mattpocock",
+      "root": "skills",
+      "from_dirs": [
+        "engineering",
+        "productivity"
+      ],
+      "skip": [
+        "ask-matt",
+        "setup-matt-pocock-skills"
+      ],
+      "rename": {
+        "teach": "teach-me"
+      },
+      "required_auto": [
+        "tdd",
+        "diagnosing-bugs",
+        "code-review",
+        "domain-modeling",
+        "codebase-design",
+        "grilling",
+        "pr",
+        "prototype",
+        "research",
+        "wizard",
+        "writing-for-agents"
+      ],
+      "policy": "lossless"
+    },
+    {
+      "id": "pstack",
+      "root": "pstack/skills",
+      "from_dirs": [
+        "."
+      ],
+      "skip": [
+        "automate-me",
+        "make-bot-ui",
+        "setup-pstack",
+        "ketchup-video",
+        "create-formal-verification-skill",
+        "maintain-formal-verification-skill",
+        "statechart"
+      ],
+      "rename": {
+        "tdd": "tdd-bugfix"
+      },
+      "principle_prefix": "principle-",
+      "principles": [
+        "principle-attack-the-premise",
+        "principle-build-the-lever",
+        "principle-encode-lessons-in-structure",
+        "principle-exhaust-the-design-space",
+        "principle-experience-first",
+        "principle-explain-the-number",
+        "principle-fix-root-causes",
+        "principle-guard-the-context-window",
+        "principle-never-block-on-the-human",
+        "principle-prove-it-works",
+        "principle-subtract-before-you-add",
+        "principle-boundary-discipline",
+        "principle-foundational-thinking",
+        "principle-laziness-protocol",
+        "principle-make-operations-idempotent",
+        "principle-migrate-callers-then-delete-legacy-apis",
+        "principle-minimize-reader-load",
+        "principle-model-the-domain",
+        "principle-outcome-oriented-execution",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-sequence-verifiable-units",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ],
+      "drop_paths": [
+        "scripts/watch-pr",
+        "scripts/bootstrap.ts",
+        "scripts/package.json",
+        "scripts/bun.lock"
+      ],
+      "file_renames": {
+        "references/bugbot-triage.md": "references/review-bot-triage.md"
+      },
+      "openai_display_names": {
+        "tdd-bugfix": "TDD Bugfix"
+      },
+      "policy": "neutralize"
+    }
+  ]
+}

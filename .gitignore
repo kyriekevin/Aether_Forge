@@ -5,3 +5,6 @@ upstream/.cache/
 __pycache__/
 *.pyc
 .DS_Store
+.enabled-skills
+.disabled-skills
+.all-skills

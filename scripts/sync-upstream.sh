@@ -119,13 +119,21 @@ fetch_source() {
 
   if [ -d "$cache/.git" ]; then
     git -C "$cache" remote set-url origin "$repo"
-    git -C "$cache" sparse-checkout set "$sparse"
+    if [ "$sparse" = "." ]; then
+      git -C "$cache" sparse-checkout disable
+    else
+      git -C "$cache" sparse-checkout set "$sparse"
+    fi
     git -C "$cache" fetch --depth 20 origin "$branch"
     git -C "$cache" checkout --quiet FETCH_HEAD
   else
     rm -rf "$cache"
     git clone --depth 20 --filter=blob:none --sparse --branch "$branch" "$repo" "$cache"
-    git -C "$cache" sparse-checkout set "$sparse"
+    if [ "$sparse" = "." ]; then
+      git -C "$cache" sparse-checkout disable
+    else
+      git -C "$cache" sparse-checkout set "$sparse"
+    fi
   fi
 
   local head sha date

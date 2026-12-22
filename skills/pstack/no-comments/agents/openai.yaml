@@ -1,0 +1,5 @@
+interface:
+  display_name: "No Comments"
+  short_description: "Spawn a read-only comment-hygiene reviewer, fix accepted findings, and offer encodings for claimed constraints."
+policy:
+  allow_implicit_invocation: false

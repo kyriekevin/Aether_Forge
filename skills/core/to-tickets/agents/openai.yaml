@@ -1,5 +1,0 @@
-interface:
-  display_name: "To Tickets"
-  short_description: "切垂直 tracer bullet 票与阻塞 DAG 到 .scratch"
-policy:
-  allow_implicit_invocation: false

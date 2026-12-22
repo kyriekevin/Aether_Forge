@@ -1,0 +1,725 @@
+{
+  "files": {
+    "skills/local/forge/references/principles/INDEX.md": {
+      "mode": "644",
+      "sha256": "c4a877cbefdf506c4e0753320e956985169a4619a9ecd59b0fcfb956bcb8e4e7"
+    },
+    "skills/local/forge/references/principles/principle-attack-the-premise.md": {
+      "mode": "644",
+      "sha256": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480"
+    },
+    "skills/local/forge/references/principles/principle-boundary-discipline.md": {
+      "mode": "644",
+      "sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48"
+    },
+    "skills/local/forge/references/principles/principle-build-the-lever.md": {
+      "mode": "644",
+      "sha256": "753d81cf9ca2a4e9d1f057429f0c63c9c622e6022dd877ec97ec15f442076aac"
+    },
+    "skills/local/forge/references/principles/principle-encode-lessons-in-structure.md": {
+      "mode": "644",
+      "sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9"
+    },
+    "skills/local/forge/references/principles/principle-exhaust-the-design-space.md": {
+      "mode": "644",
+      "sha256": "2de83d99f93f60ec6313455b0bc9aa9f0bfb93dd59f414f403691322db00d4db"
+    },
+    "skills/local/forge/references/principles/principle-experience-first.md": {
+      "mode": "644",
+      "sha256": "58903529d733b1c1a7c9ccf127d45ef3c7d0d9f0b81164a4dc6b80efe6f2912b"
+    },
+    "skills/local/forge/references/principles/principle-explain-the-number.md": {
+      "mode": "644",
+      "sha256": "e6a3f00991f4949cf18a0b5c77dd3126ca4402b8553f88c9c7905e577512676e"
+    },
+    "skills/local/forge/references/principles/principle-fix-root-causes.md": {
+      "mode": "644",
+      "sha256": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb"
+    },
+    "skills/local/forge/references/principles/principle-foundational-thinking.md": {
+      "mode": "644",
+      "sha256": "5c63eecf4b83ea5a99eda7a95a96cac0929d2dce7393d7089c83917bc12cf820"
+    },
+    "skills/local/forge/references/principles/principle-guard-the-context-window.md": {
+      "mode": "644",
+      "sha256": "af0b9dd70b43628ce4a59a4d332e9d9ad055084e460f430e7a757495c627e81a"
+    },
+    "skills/local/forge/references/principles/principle-laziness-protocol.md": {
+      "mode": "644",
+      "sha256": "1be6e7a435f26a75a76eb848b9c3d611b9977d0f5822361753244da25ca3ca45"
+    },
+    "skills/local/forge/references/principles/principle-make-operations-idempotent.md": {
+      "mode": "644",
+      "sha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5"
+    },
+    "skills/local/forge/references/principles/principle-migrate-callers-then-delete-legacy-apis.md": {
+      "mode": "644",
+      "sha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6"
+    },
+    "skills/local/forge/references/principles/principle-minimize-reader-load.md": {
+      "mode": "644",
+      "sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937"
+    },
+    "skills/local/forge/references/principles/principle-model-the-domain.md": {
+      "mode": "644",
+      "sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8"
+    },
+    "skills/local/forge/references/principles/principle-never-block-on-the-human.md": {
+      "mode": "644",
+      "sha256": "05030a7a083c337676f793881b4e93cd218e8f1dd676529f56e6ac1d3efb8d1f"
+    },
+    "skills/local/forge/references/principles/principle-outcome-oriented-execution.md": {
+      "mode": "644",
+      "sha256": "10eb91633aa570355ba4bb37088fcade2b22e498df7a58edc749e65bc5a78e2d"
+    },
+    "skills/local/forge/references/principles/principle-prove-it-works.md": {
+      "mode": "644",
+      "sha256": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25"
+    },
+    "skills/local/forge/references/principles/principle-redesign-from-first-principles.md": {
+      "mode": "644",
+      "sha256": "170e0a658783e43fee8ec5a8c2422a4abb8f69cef621dd1819a95910b8207034"
+    },
+    "skills/local/forge/references/principles/principle-separate-before-serializing-shared-state.md": {
+      "mode": "644",
+      "sha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a"
+    },
+    "skills/local/forge/references/principles/principle-sequence-verifiable-units.md": {
+      "mode": "644",
+      "sha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1"
+    },
+    "skills/local/forge/references/principles/principle-subtract-before-you-add.md": {
+      "mode": "644",
+      "sha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f"
+    },
+    "skills/local/forge/references/principles/principle-test-behavior-not-implementation.md": {
+      "mode": "644",
+      "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d"
+    },
+    "skills/local/forge/references/principles/principle-type-system-discipline.md": {
+      "mode": "644",
+      "sha256": "9cd1ce345bc9d666c73c64c89c89164217b659aa4c4dde5600cbbe6f6e775461"
+    },
+    "skills/mattpocock/code-review/SKILL.md": {
+      "mode": "644",
+      "sha256": "8e1b8c5e14c846cc89272283158a1ade7ca2ea12b7f9d511cf29ccc139418e65"
+    },
+    "skills/mattpocock/code-review/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352"
+    },
+    "skills/mattpocock/codebase-design/DEEPENING.md": {
+      "mode": "644",
+      "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1"
+    },
+    "skills/mattpocock/codebase-design/DESIGN-IT-TWICE.md": {
+      "mode": "644",
+      "sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a"
+    },
+    "skills/mattpocock/codebase-design/SKILL.md": {
+      "mode": "644",
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+    },
+    "skills/mattpocock/codebase-design/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+    },
+    "skills/mattpocock/diagnosing-bugs/SKILL.md": {
+      "mode": "644",
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d"
+    },
+    "skills/mattpocock/diagnosing-bugs/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b"
+    },
+    "skills/mattpocock/diagnosing-bugs/scripts/hitl-loop.template.sh": {
+      "mode": "644",
+      "sha256": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+    },
+    "skills/mattpocock/domain-modeling/ADR-FORMAT.md": {
+      "mode": "644",
+      "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4"
+    },
+    "skills/mattpocock/domain-modeling/GLOSSARY-FORMAT.md": {
+      "mode": "644",
+      "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6"
+    },
+    "skills/mattpocock/domain-modeling/SKILL.md": {
+      "mode": "644",
+      "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092"
+    },
+    "skills/mattpocock/domain-modeling/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+    },
+    "skills/mattpocock/grill-me/SKILL.md": {
+      "mode": "644",
+      "sha256": "f4ffaa4a3ebfca3d8c8f587d4c3ad589db16b84793e5470591c7242da805ce39"
+    },
+    "skills/mattpocock/grill-me/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+    },
+    "skills/mattpocock/grill-with-docs/SKILL.md": {
+      "mode": "644",
+      "sha256": "3231b3eb76508a6a6e30ad10dfb690bfff454c218056b5d6cec007bf0dd1909b"
+    },
+    "skills/mattpocock/grill-with-docs/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
+    },
+    "skills/mattpocock/grilling/SKILL.md": {
+      "mode": "644",
+      "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
+    },
+    "skills/mattpocock/grilling/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+    },
+    "skills/mattpocock/handoff/SKILL.md": {
+      "mode": "644",
+      "sha256": "cb428eebf4739bc961e2ebc0a012d9576dd4ff5bbbc49f380e83e3d91c6c4b39"
+    },
+    "skills/mattpocock/handoff/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28"
+    },
+    "skills/mattpocock/implement-spec/SKILL.md": {
+      "mode": "644",
+      "sha256": "c483355f1f79bbdc3eeb0c8dcda4314aa25acb542f7fcb0c5ceccb7110b3b16b"
+    },
+    "skills/mattpocock/implement-spec/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "fd41efb42c60c96320d6531be7e4bf15cbf5518cd652d57dff27ccffa46988e9"
+    },
+    "skills/mattpocock/implement/SKILL.md": {
+      "mode": "644",
+      "sha256": "2e918db844cf140659cad75a31b056cc4bb7599699f385bcd0d1e741c3eed2f5"
+    },
+    "skills/mattpocock/implement/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc"
+    },
+    "skills/mattpocock/improve-codebase-architecture/HTML-REPORT.md": {
+      "mode": "644",
+      "sha256": "deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4"
+    },
+    "skills/mattpocock/improve-codebase-architecture/SKILL.md": {
+      "mode": "644",
+      "sha256": "fe01e82253aad0a3670313d2a666af4e8b6893466d64b05a9c7427f6a86646b2"
+    },
+    "skills/mattpocock/improve-codebase-architecture/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
+    },
+    "skills/mattpocock/pr/CREDITS.md": {
+      "mode": "644",
+      "sha256": "a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497"
+    },
+    "skills/mattpocock/pr/SKILL.md": {
+      "mode": "644",
+      "sha256": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd"
+    },
+    "skills/mattpocock/pr/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad"
+    },
+    "skills/mattpocock/prototype/LOGIC.md": {
+      "mode": "644",
+      "sha256": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9"
+    },
+    "skills/mattpocock/prototype/SKILL.md": {
+      "mode": "644",
+      "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
+    },
+    "skills/mattpocock/prototype/UI.md": {
+      "mode": "644",
+      "sha256": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3"
+    },
+    "skills/mattpocock/prototype/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc"
+    },
+    "skills/mattpocock/research/SKILL.md": {
+      "mode": "644",
+      "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33"
+    },
+    "skills/mattpocock/research/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+    },
+    "skills/mattpocock/retro/SKILL.md": {
+      "mode": "644",
+      "sha256": "02083a7289643103eb0a5450eb470c7b03325e547a8640ed3d1a76f152273a5d"
+    },
+    "skills/mattpocock/retro/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c"
+    },
+    "skills/mattpocock/tdd/SKILL.md": {
+      "mode": "644",
+      "sha256": "2d25c08d1a104153fa0e29e6da138024d5778690acd847cae2f79bd2862b4514"
+    },
+    "skills/mattpocock/tdd/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b"
+    },
+    "skills/mattpocock/tdd/mocking.md": {
+      "mode": "644",
+      "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef"
+    },
+    "skills/mattpocock/tdd/tests.md": {
+      "mode": "644",
+      "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+    },
+    "skills/mattpocock/teach-me/LEARNING-RECORD-FORMAT.md": {
+      "mode": "644",
+      "sha256": "30873a44cb8cb5475617b166b0c9dbdc0bdb146289c6f273d9b3338ed5bacddf"
+    },
+    "skills/mattpocock/teach-me/MISSION-FORMAT.md": {
+      "mode": "644",
+      "sha256": "8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418"
+    },
+    "skills/mattpocock/teach-me/RESOURCES-FORMAT.md": {
+      "mode": "644",
+      "sha256": "e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec"
+    },
+    "skills/mattpocock/teach-me/SKILL.md": {
+      "mode": "644",
+      "sha256": "6c2ae8612811f822626436e0e565e3ea7d42e21a5804cb9fe167efb97ed4ddaf"
+    },
+    "skills/mattpocock/teach-me/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "55b04e6bb17be0dc3672b03f8e199a64cd2935422c9808ceaff0f2364c5c90cb"
+    },
+    "skills/mattpocock/to-questionnaire/SKILL.md": {
+      "mode": "644",
+      "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b"
+    },
+    "skills/mattpocock/to-questionnaire/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2"
+    },
+    "skills/mattpocock/to-spec/SKILL.md": {
+      "mode": "644",
+      "sha256": "f7054c98f338df55c3e84500a469759b92aa5800ecb23315b6b3024a5ba0b154"
+    },
+    "skills/mattpocock/to-spec/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb"
+    },
+    "skills/mattpocock/to-tickets/SKILL.md": {
+      "mode": "644",
+      "sha256": "61d84613a3d4f09ff0ad7984a99519667a5a8d6f91004fbddc331d275cc8331e"
+    },
+    "skills/mattpocock/to-tickets/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090"
+    },
+    "skills/mattpocock/triage/AGENT-BRIEF.md": {
+      "mode": "644",
+      "sha256": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f"
+    },
+    "skills/mattpocock/triage/OUT-OF-SCOPE.md": {
+      "mode": "644",
+      "sha256": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d"
+    },
+    "skills/mattpocock/triage/SKILL.md": {
+      "mode": "644",
+      "sha256": "60443e17002f4704206b87a1bfc9245682e67cabb272937fa799747af61d25e0"
+    },
+    "skills/mattpocock/triage/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c"
+    },
+    "skills/mattpocock/wait-what/SKILL.md": {
+      "mode": "644",
+      "sha256": "d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905"
+    },
+    "skills/mattpocock/wait-what/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999"
+    },
+    "skills/mattpocock/wayfinder/SKILL.md": {
+      "mode": "644",
+      "sha256": "cd400ea753414f34c069f4788208fdb0242495de6de0b292dcd7c0480820192c"
+    },
+    "skills/mattpocock/wayfinder/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073"
+    },
+    "skills/mattpocock/wizard/SKILL.md": {
+      "mode": "644",
+      "sha256": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1"
+    },
+    "skills/mattpocock/wizard/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83"
+    },
+    "skills/mattpocock/wizard/template.sh": {
+      "mode": "644",
+      "sha256": "50acbae873cab02ded55e61be817275b83fad4e7f562b2aea49719fe2920dd64"
+    },
+    "skills/mattpocock/writing-for-agents/SKILL-MECHANICS.md": {
+      "mode": "644",
+      "sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059"
+    },
+    "skills/mattpocock/writing-for-agents/SKILL.md": {
+      "mode": "644",
+      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a"
+    },
+    "skills/mattpocock/writing-for-agents/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b"
+    },
+    "skills/pstack/architect/SKILL.md": {
+      "mode": "644",
+      "sha256": "c7deab9fc5e0ed12129ee05afc86f589525db45c6ef976c25bec631ed6bb2786"
+    },
+    "skills/pstack/architect/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "9e8166387f720f74fd2492169378bd45ad305f97eaebf7231f47f845f6389bf6"
+    },
+    "skills/pstack/arena/SKILL.md": {
+      "mode": "644",
+      "sha256": "f70256b3bd28cd03a504fce2443af4add73bf1b980db0f3471e83952bdd9804e"
+    },
+    "skills/pstack/arena/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "64f82d66db653897fa5fc342d05e4f86c94977d7519e6b3069aebbd839a05f78"
+    },
+    "skills/pstack/benchmark-checklist/SKILL.md": {
+      "mode": "644",
+      "sha256": "5a094b993e7542733d4bc2e7b32b1e170aeba88e45c319e0d876b40fa352290f"
+    },
+    "skills/pstack/benchmark-checklist/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "ee71f5c52d6a2c252c76b1e3e60125305bdb3e515adc57759fc53ed14dc35445"
+    },
+    "skills/pstack/blast-radius/SKILL.md": {
+      "mode": "644",
+      "sha256": "21a2ad3d7894eb28b3d167ab662f7dcc396a9665f5c2b16a1b5d2a846a8e5329"
+    },
+    "skills/pstack/blast-radius/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "f53a7aa145b28899374cd5057ff0fe91b23b2f269025d4aff52c7098c16ac5ee"
+    },
+    "skills/pstack/bro/SKILL.md": {
+      "mode": "644",
+      "sha256": "c85dbca6dd96ac72ac6373a9bc5578cec9cf240730608e64cd691f2b6ab157ac"
+    },
+    "skills/pstack/bro/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "bc0f7fb25f3aa630d4c57f9686c1315517f7e9ae2d1a0f7792e7118d0f359b40"
+    },
+    "skills/pstack/correct/SKILL.md": {
+      "mode": "644",
+      "sha256": "c47dce987738a80ff48f9959a7620f62dde5d5ab33beee0b5cf7141ec4a0ba7b"
+    },
+    "skills/pstack/correct/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "d4ec8963f962a7824cf0f931dac4f364ab8a08e466434bbcee5828e424094a6b"
+    },
+    "skills/pstack/create-verification-skill/SKILL.md": {
+      "mode": "644",
+      "sha256": "17b47476f8bb1f905f8361daede8e078afbc186932007df65e78f6bdaec410ab"
+    },
+    "skills/pstack/create-verification-skill/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "deeff162022e1c250b0b8fa5cb3e7284615595233ff3c19a69a17b87255843c7"
+    },
+    "skills/pstack/create-verification-skill/references/feature-map-example/README.md": {
+      "mode": "644",
+      "sha256": "cb7bd782cf89968a4ba3d58a5151db837430db92d19a6f52a906973b77b516ba"
+    },
+    "skills/pstack/create-verification-skill/references/feature-map-example/create-note.md": {
+      "mode": "644",
+      "sha256": "644a44c74f35d38c2feb7cd05a0121fdebbb623e8dc376c185b565a581d1ccf7"
+    },
+    "skills/pstack/create-verification-skill/references/feature-map-example/search.md": {
+      "mode": "644",
+      "sha256": "6e87b9e7f2791a7776ba1bb83f371cd285c306c67f19d245cc4dd6ca3015c823"
+    },
+    "skills/pstack/figure-it-out/SKILL.md": {
+      "mode": "644",
+      "sha256": "466698dcd95656db5e6b6f4cff62be99313c6e28a078fc528931b515b810b5ca"
+    },
+    "skills/pstack/figure-it-out/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "b380b101f9a13e9b9f9844c588111f87fcd246ec4592fedebc6375f5e41a8aac"
+    },
+    "skills/pstack/how/SKILL.md": {
+      "mode": "644",
+      "sha256": "669f3bf5893e3f1f5622e4e1ff84f62edb8f3f712a34a897bf573792184a5fcf"
+    },
+    "skills/pstack/how/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "e538ee328989d71ec263e10cc55e01c5163d285f435f3830a75b2c842b6827c6"
+    },
+    "skills/pstack/in-your-own-words/SKILL.md": {
+      "mode": "644",
+      "sha256": "1b4d742fcfed79360e27e2b16d0e1cf734b4d8809d7371d8245b45a7788a5a28"
+    },
+    "skills/pstack/in-your-own-words/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "a963e355be1f7ecc4c17e9158a2ac7b2fdf99c47d887018830ed66e81bbc105b"
+    },
+    "skills/pstack/interrogate/SKILL.md": {
+      "mode": "644",
+      "sha256": "dbb8d93baf3836096876c415eb240a03550d209f589790def340be4576afd2de"
+    },
+    "skills/pstack/interrogate/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "b4d397fc7c8054f9267a4e7fe2af30857b5d6003acb8dbfaedd9235bd1a87664"
+    },
+    "skills/pstack/ketchup/SKILL.md": {
+      "mode": "644",
+      "sha256": "5e8b6c5f31f0f72a791dd3f4a3c53a8b9963ac22d3972c4c0897dfc404bc4ede"
+    },
+    "skills/pstack/ketchup/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "0b440be97b78ed5f7577df0f6677148c321a11a8d17baf684e052382aea13d09"
+    },
+    "skills/pstack/maintain-verification-skill/SKILL.md": {
+      "mode": "644",
+      "sha256": "d9eb6c18ced7116cf7bb45acc1494e7c803ef934f6f4f6896da5d8e6aabede55"
+    },
+    "skills/pstack/maintain-verification-skill/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "acdc39c7739c17453ea424baeededdf8669902f10ab3e301e2ac09a1c1ae275a"
+    },
+    "skills/pstack/no-comments/SKILL.md": {
+      "mode": "644",
+      "sha256": "dfe9276f7ff24f83e4a87d73f63ad519ca974a33aed330428de19a62649536ed"
+    },
+    "skills/pstack/no-comments/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "038f6d5ddd976c41e6211e381638d54127cc503829809223cc68b89660790a0c"
+    },
+    "skills/pstack/no-prose/SKILL.md": {
+      "mode": "644",
+      "sha256": "65d345ebb878e868636d7ee14501e324953499975ca83c03e3736e3c532ba72e"
+    },
+    "skills/pstack/no-prose/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "990d961e89e1697acab1e92f6e71bd49b168d15f30535e404831133529d0abb9"
+    },
+    "skills/pstack/poteto-mode/SKILL.md": {
+      "mode": "644",
+      "sha256": "03139b3e7a5453ce0b6d516b1c42f0b3c5df70c114555227c5c53b2882094529"
+    },
+    "skills/pstack/poteto-mode/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "57bd3203c91dc02b36950d75d4c96537328b63f61b4da17726fdb5486c314da1"
+    },
+    "skills/pstack/poteto-mode/playbooks/authoring-a-skill.md": {
+      "mode": "644",
+      "sha256": "8aada2cf17ecaaeba62faf39aaeb878ccca9e3112ca5b640b7aaf1d08d257f6b"
+    },
+    "skills/pstack/poteto-mode/playbooks/autonomous-run.md": {
+      "mode": "644",
+      "sha256": "ee5895201e9fa41b5f894f57bcd86d699e234666fcf9480f38cc9594ab72729d"
+    },
+    "skills/pstack/poteto-mode/playbooks/autopilot-full.md": {
+      "mode": "644",
+      "sha256": "3a6f12f2827c10ceccb852d19f627b62ee44e060c25409112f6df0bfa110b67c"
+    },
+    "skills/pstack/poteto-mode/playbooks/autopilot-stack.md": {
+      "mode": "644",
+      "sha256": "3dc6961df12a74a917571c21de482b42939b728cb4879d1852c51fd9fbabd152"
+    },
+    "skills/pstack/poteto-mode/playbooks/babysit.md": {
+      "mode": "644",
+      "sha256": "aac94d81e8e28dc68448b25851f22da56f8c31d4dc31300d22b2c0a746f74f7b"
+    },
+    "skills/pstack/poteto-mode/playbooks/bug-fix.md": {
+      "mode": "644",
+      "sha256": "5d6175c6864714f7da91d972a43842f51416ea7ce08b86cee419d7c0eb06436d"
+    },
+    "skills/pstack/poteto-mode/playbooks/eval.md": {
+      "mode": "644",
+      "sha256": "e0ceebbf0eb6357195bc1e2adf7b4651fc12ba475ecf7b67f6d47180f8660a4d"
+    },
+    "skills/pstack/poteto-mode/playbooks/feature.md": {
+      "mode": "644",
+      "sha256": "22daf9c4e48cec1f79a3fc69f37d834ce5d876a26cf339568255e3ae5ad2c299"
+    },
+    "skills/pstack/poteto-mode/playbooks/hillclimb.md": {
+      "mode": "644",
+      "sha256": "93d34c14effb1e18300e2dacf28961f3448168e8ce0d36ec0c1af4181139abb1"
+    },
+    "skills/pstack/poteto-mode/playbooks/investigation.md": {
+      "mode": "644",
+      "sha256": "1009fdb6596a9c06cb93e224ec86bfb60226f2c603474c968a4f2c2983e96a69"
+    },
+    "skills/pstack/poteto-mode/playbooks/multi-phase-plan.md": {
+      "mode": "644",
+      "sha256": "98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653"
+    },
+    "skills/pstack/poteto-mode/playbooks/opening-a-pr.md": {
+      "mode": "644",
+      "sha256": "299c90a79da331ca6840d279e41529ddf0fcede1694a499b10e362786322e276"
+    },
+    "skills/pstack/poteto-mode/playbooks/pause-safely.md": {
+      "mode": "644",
+      "sha256": "77968cfe5f4a71a8cd33e0ae8ffcdbd88dd693a212c240457773e6c40c96c21d"
+    },
+    "skills/pstack/poteto-mode/playbooks/perf-issue.md": {
+      "mode": "644",
+      "sha256": "13e802f711872d8608f4a65a93cc2f19002e9ed6d4d8c4b7883c3a5762804a58"
+    },
+    "skills/pstack/poteto-mode/playbooks/prototype.md": {
+      "mode": "644",
+      "sha256": "7aa1f52c691c3d46d5afc527b23f90977fce869ce33573c73c81a4c7f0cde962"
+    },
+    "skills/pstack/poteto-mode/playbooks/refactoring.md": {
+      "mode": "644",
+      "sha256": "4bbcdf98d7a497d33c90fac1bf756465f6b32ed0141f10047437e80bee5353f3"
+    },
+    "skills/pstack/poteto-mode/playbooks/runtime-forensics.md": {
+      "mode": "644",
+      "sha256": "79634d9bbc1a6fef3fa5c852c1c723d525f7fab45568e9637121e4afc058405f"
+    },
+    "skills/pstack/poteto-mode/playbooks/session-pickup.md": {
+      "mode": "644",
+      "sha256": "09228fbe63590c6c18e3dce4e8bc4d60b212e2c01b4a57d2dd9eeb282f554086"
+    },
+    "skills/pstack/poteto-mode/playbooks/shipping.md": {
+      "mode": "644",
+      "sha256": "1df5ac901ba6ad8fb6625ded5323880e2b7accd009fc943bad0ec757a9dc359c"
+    },
+    "skills/pstack/poteto-mode/playbooks/trace-forensics.md": {
+      "mode": "644",
+      "sha256": "91d5d19f89f0639af030df338dd2a9f64d2d5465ddc7898586ec7bcbd6b064b3"
+    },
+    "skills/pstack/poteto-mode/playbooks/visual-parity.md": {
+      "mode": "644",
+      "sha256": "950ca51999a6454c98eee6bcbc3d1bbe501a4e3a5d5439b6f6ddc378991b256c"
+    },
+    "skills/pstack/poteto-mode/playbooks/worktree-cleanup.md": {
+      "mode": "644",
+      "sha256": "e903f09da072af356bd912dd7ebd30f532350eb4df7c188c0781163e8fed011d"
+    },
+    "skills/pstack/poteto-mode/references/review-bot-triage.md": {
+      "mode": "644",
+      "sha256": "5c7f6d032a8001dd8eda62db39c5d184469a324c26863295e40efa52357961a7"
+    },
+    "skills/pstack/poteto-mode/scripts/worktree-audit.sh": {
+      "mode": "755",
+      "sha256": "b0e21be46b25d5d278967c0cae0be2d83b8ac5760d3cf1c7cc86b80d4ce2a22a"
+    },
+    "skills/pstack/poteto-mode/worker.md": {
+      "mode": "644",
+      "sha256": "d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8"
+    },
+    "skills/pstack/recall/SKILL.md": {
+      "mode": "644",
+      "sha256": "38035e2bebb004d630518fff8e1b3d52b0b4e7710bcc267f3a3e90ea80f16ebe"
+    },
+    "skills/pstack/recall/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "8cb22a7d212cee1012b88318a117dabc3bab5993ed651a9033f93a33de2fd0c2"
+    },
+    "skills/pstack/reflect/SKILL.md": {
+      "mode": "644",
+      "sha256": "e2c40a0cebed5b6d4fd296e7d1cf930dfb06498b3d878f71d07a2f7ecca6d33b"
+    },
+    "skills/pstack/reflect/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "b39a1a5b4e81a28f4ec90e5c5231e52d1012bd049aacbdde6c90589482bf5784"
+    },
+    "skills/pstack/reframe/SKILL.md": {
+      "mode": "644",
+      "sha256": "6de32162016e2ffacd2e3ab4700555fd601648708b029b9c56082e88b8eb72a5"
+    },
+    "skills/pstack/reframe/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "5b4b71ee8f894df122220cf1cca2bed38c1c287cda6503c47470ac8e00e7c21c"
+    },
+    "skills/pstack/sharpen/SKILL.md": {
+      "mode": "644",
+      "sha256": "6882c57e37a210226098236832ccbecb4f27be7ee207a7e1f110528920536f37"
+    },
+    "skills/pstack/sharpen/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "ee7c5d4d25645eb019b4858f409347bc9089d028f980d4e90425122a741a9f0f"
+    },
+    "skills/pstack/show-me-your-work/SKILL.md": {
+      "mode": "644",
+      "sha256": "3062d0cfcd647964a925b0c3dd8adf914b5cc9fd57dfbdc9a621b961642b2eb1"
+    },
+    "skills/pstack/show-me-your-work/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "547ceace9f2fdb61a72762c9bacc841b64d729229ba0ea5503778b12596fb302"
+    },
+    "skills/pstack/show-me-your-work/references/decision-log-template.tsv": {
+      "mode": "644",
+      "sha256": "6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76"
+    },
+    "skills/pstack/show-me-your-work/scripts/log.sh": {
+      "mode": "755",
+      "sha256": "a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e"
+    },
+    "skills/pstack/swarm/SKILL.md": {
+      "mode": "644",
+      "sha256": "445feeae626beebb509b01a5d7fc0b0dbbc51df236e49962fede9eaecc8085c2"
+    },
+    "skills/pstack/swarm/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "8ccecd595ffa9f39cf0328658e56fc22f759b70e0f80060df700b930fc2809d5"
+    },
+    "skills/pstack/tdd-bugfix/SKILL.md": {
+      "mode": "644",
+      "sha256": "db42fdbcd58338d772ed479bb2bd59548707fd40c949c50c11dacf72164f8674"
+    },
+    "skills/pstack/tdd-bugfix/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "30237e5101a6b9100d61bb872122477eecab8cfb3a5352792e027b71bb7742fc"
+    },
+    "skills/pstack/teach/SKILL.md": {
+      "mode": "644",
+      "sha256": "81ac9b61a75d771bcab2d087b30116dbc0f1acb03b493fd64ee68deaaa94d0c6"
+    },
+    "skills/pstack/teach/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "a1daa939910a93096ee71c7d163b7bd70dbc9f112737a66a62efd44bbe5b9488"
+    },
+    "skills/pstack/technical-writing/SKILL.md": {
+      "mode": "644",
+      "sha256": "23a4a2431ed3a641d788ea2a230e5880fc9395f22a73909824f320d6393914a8"
+    },
+    "skills/pstack/technical-writing/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "3675f066ed9ee38aedd8e84a0e7b7c9e80828b7020b6370fdfb740e4bb4e2bae"
+    },
+    "skills/pstack/typescript-best-practices/SKILL.md": {
+      "mode": "644",
+      "sha256": "115075b45c8b3bc7afd66deb286b410324905aceeab4a709b64f82d21fb2546f"
+    },
+    "skills/pstack/typescript-best-practices/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "df4f664868b2d50dc2be495d0c29f721d6bf9c4234ded909f01bd7f88a209bab"
+    },
+    "skills/pstack/typescript-best-practices/references/patterns.md": {
+      "mode": "644",
+      "sha256": "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77"
+    },
+    "skills/pstack/unslop/SKILL.md": {
+      "mode": "644",
+      "sha256": "b4e470cad147720733d3309363536627bd65c67f77dd66262cd948a5ca83aea7"
+    },
+    "skills/pstack/unslop/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "801277709fbb4a9b92384cbf4629d9f0385fe5f1a32fb31de6c053d2ad577736"
+    },
+    "skills/pstack/why/SKILL.md": {
+      "mode": "644",
+      "sha256": "1290b39470946044b5fb51180fbc2ccc5a8ebf13deaa8e094d002133707b8e9a"
+    },
+    "skills/pstack/why/agents/openai.yaml": {
+      "mode": "644",
+      "sha256": "dbcf3663ec00334661e1cf08edb8b091cc2b3ea15e84043b9b531ad33d2358b4"
+    }
+  },
+  "version": 1
+}

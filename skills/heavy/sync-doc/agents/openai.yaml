@@ -1,5 +1,0 @@
-interface:
-  display_name: "Sync Doc"
-  short_description: "从已验证证据写带七问元数据的对外同步文档"
-policy:
-  allow_implicit_invocation: false

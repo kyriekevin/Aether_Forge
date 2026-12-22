@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite..."
+policy:
+  allow_implicit_invocation: false

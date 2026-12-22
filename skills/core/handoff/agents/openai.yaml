@@ -1,5 +1,0 @@
-interface:
-  display_name: "Handoff"
-  short_description: "生成跨客户端交接卡到临时目录并打印开场提示"
-policy:
-  allow_implicit_invocation: false

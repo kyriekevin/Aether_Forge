@@ -13,32 +13,107 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 AGENTS_LINE_CAP = 45
+SOURCES = ("mattpocock", "pstack")
+LAYOUT_SOURCES = {"mattpocock", "pstack"}
+MATTPOCOCK_AUTO = {
+    "tdd",
+    "diagnosing-bugs",
+    "code-review",
+    "domain-modeling",
+    "codebase-design",
+    "grilling",
+    "pr",
+    "prototype",
+    "research",
+    "wizard",
+    "writing-for-agents",
+}
+REQUIRED_AUTO = set(MATTPOCOCK_AUTO)
+DEFAULT_SKILLS = {
+    "poteto-mode",
+    "poteto-help",
+    "sharpen",
+    "bro",
+    "create-verification-skill",
+    "maintain-verification-skill",
+    "grill-with-docs",
+    "research",
+    "improve-codebase-architecture",
+    "to-spec",
+    "to-tickets",
+}
+PRINCIPLES = {
+    "principle-attack-the-premise",
+    "principle-build-the-lever",
+    "principle-encode-lessons-in-structure",
+    "principle-exhaust-the-design-space",
+    "principle-experience-first",
+    "principle-explain-the-number",
+    "principle-fix-root-causes",
+    "principle-guard-the-context-window",
+    "principle-never-block-on-the-human",
+    "principle-prove-it-works",
+    "principle-subtract-before-you-add",
+    "principle-boundary-discipline",
+    "principle-foundational-thinking",
+    "principle-laziness-protocol",
+    "principle-make-operations-idempotent",
+    "principle-migrate-callers-then-delete-legacy-apis",
+    "principle-minimize-reader-load",
+    "principle-model-the-domain",
+    "principle-outcome-oriented-execution",
+    "principle-redesign-from-first-principles",
+    "principle-separate-before-serializing-shared-state",
+    "principle-sequence-verifiable-units",
+    "principle-test-behavior-not-implementation",
+    "principle-type-system-discipline",
+}
+REQUIRED_SKILLS = DEFAULT_SKILLS | MATTPOCOCK_AUTO | PRINCIPLES
+REMOVED_SKILL_TREES = ("local", "base", "core", "heavy")
+PATH_COMPAT_SENTENCE = (
+    "All relative paths in this skill are relative to this file's real location: "
+    "resolve symlinks first (realpath/readlink -f) before following `../`."
+)
 
-LAYERS = ("base", "core", "heavy")
-BANNED_INVOCATION = (
+BANNED_TOKENS = (
     "setup-matt-pocock-" + "skills",
     "pstack-models." + "mdc",
     "pstack-models." + "md",
     "api2.cursor." + "sh",
-    "Bug" + "bot",
+    "cursor-team-" + "kit",
+    "cursor/plugins",
+    "cursor.com/",
     "claude-opus-5-" + "5",
+    "claude-fable-5-" + "2",
     "fable-5-" + "2",
     "gemini-4-" + "neon",
+    "poteto-" + "agent",
+    "comment-" + "sicko",
+    "Comment " + "Sicko",
+    "~/.cursor/",
+    ".cursor/",
+    "Application Support/" + "Cursor",
 )
-BANNED_SLOP = (
+BANNED_INVOCATION_REGEX = (
+    re.compile(r"\b" + "Bug" + r"bot\b", re.IGNORECASE),
+    re.compile(r"\b" + "Cur" + r"sor\b"),
+    re.compile(r'subagent_type:\s*"' + "poteto" + r'-agent"'),
+)
+BANNED_SLOP_CN = (
     "赋" + "能",
     "抓" + "手",
     "生态" + "闭环",
     "北极星" + "指标",
     "组合" + "拳",
     "颗粒" + "度",
-    "delve " + "into",
-    "testament " + "to",
-    "rich " + "tapestry",
     "希望以上内容" + "对你有帮助",
     "如有需要" + "随时告诉我",
 )
-SLOP_EXEMPT = Path("skills/base/ai-principles/references/unslop.md")
+BANNED_SLOP_EN = (
+    "delve " + "into",
+    "testament " + "to",
+    "rich " + "tapestry",
+)
 
 _USERS = "Us" + "ers"
 _HOME = "ho" + "me"
@@ -86,13 +161,13 @@ def read_text(path: Path) -> str:
 
 def skill_dirs() -> list[tuple[str, Path]]:
     found: list[tuple[str, Path]] = []
-    for layer in LAYERS:
-        layer_dir = REPO_ROOT / "skills" / layer
-        if not layer_dir.is_dir():
+    for source in SOURCES:
+        source_dir = REPO_ROOT / "skills" / source
+        if not source_dir.is_dir():
             continue
-        for child in sorted(layer_dir.iterdir()):
-            if child.is_dir():
-                found.append((layer, child))
+        for child in sorted(source_dir.iterdir()):
+            if child.is_dir() and (child / "SKILL.md").exists():
+                found.append((source, child))
     return found
 
 
@@ -134,26 +209,55 @@ def parse_frontmatter(text: str, path: Path) -> dict[str, str] | None:
         err(path, 1, "unterminated YAML frontmatter", "add a closing '---' line")
         return None
     data: dict[str, str] = {}
-    for index in range(1, end):
+    index = 1
+    while index < end:
         line = lines[index]
         lineno = index + 1
         if not line.strip() or line.lstrip().startswith("#"):
+            index += 1
             continue
         if line[0] in " \t":
             err(path, lineno, "indented frontmatter line", "write flat 'key: value' lines at column 1")
+            index += 1
             continue
         match = re.match(r"^([A-Za-z0-9_-]+):(.*)$", line)
         if not match:
             err(path, lineno, "malformed frontmatter line", "write it as 'key: value'")
+            index += 1
             continue
         key, raw = match.group(1), match.group(2).strip()
         if key in data:
             err(path, lineno, f"duplicate frontmatter key '{key}'", f"keep exactly one '{key}:' line")
+            index += 1
+            continue
+        if raw in (">", ">-", ">+", "|", "|-", "|+"):
+            style = raw[0]
+            collected: list[str] = []
+            cursor = index + 1
+            while cursor < end and (not lines[cursor].strip() or lines[cursor][0] in " \t"):
+                collected.append(lines[cursor].strip())
+                cursor += 1
+            if style == ">":
+                data[key] = " ".join(part for part in collected if part)
+            else:
+                data[key] = "\n".join(collected).strip("\n")
+            index = cursor
+            continue
+        if raw == "":
+            cursor = index + 1
+            has_nested = False
+            while cursor < end and (not lines[cursor].strip() or lines[cursor][0] in " \t"):
+                if lines[cursor].strip():
+                    has_nested = True
+                cursor += 1
+            data[key] = ""
+            index = cursor if has_nested else index + 1
             continue
         try:
             data[key] = parse_scalar(raw)
         except ValueError as exc:
             err(path, lineno, str(exc), f"quote it, e.g. {key}: \"...\"")
+        index += 1
     return data
 
 
@@ -174,11 +278,8 @@ def parse_openai_yaml(path: Path) -> dict[tuple[str, str], str]:
 
 
 def check_frontmatter() -> None:
-    for _layer, directory in skill_dirs():
+    for _source, directory in skill_dirs():
         path = directory / "SKILL.md"
-        if not path.exists():
-            err(directory, "SKILL.md", "skill directory has no SKILL.md", "add SKILL.md with YAML frontmatter")
-            continue
         data = parse_frontmatter(read_text(path), path)
         if data is None:
             continue
@@ -192,7 +293,7 @@ def check_frontmatter() -> None:
             err(path, "description", "frontmatter 'description' is missing or empty", "add a one-line description naming when to use the skill")
 
 
-def check_openai(path: Path, layer: str) -> None:
+def check_openai(path: Path, disabled: bool) -> None:
     if not path.exists():
         err(path, "agents/openai.yaml", "missing Codex skill metadata", "add agents/openai.yaml with interface.display_name and interface.short_description")
         return
@@ -202,34 +303,67 @@ def check_openai(path: Path, layer: str) -> None:
     if not data.get(("interface", "short_description")):
         err(path, "interface.short_description", "missing short_description", "add '  short_description: \"...\"' under interface:")
     allow = data.get(("policy", "allow_implicit_invocation"))
-    if layer == "base":
-        if allow == "false":
-            err(path, "policy.allow_implicit_invocation", "base skill disables implicit invocation", "remove policy.allow_implicit_invocation: false so the model can invoke it")
-    elif allow != "false":
-        err(path, "policy.allow_implicit_invocation", f"{layer} skill must not be implicitly invocable", "add 'policy:' then '  allow_implicit_invocation: false'")
+    if allow not in (None, "true", "false"):
+        err(path, "policy.allow_implicit_invocation", f"invalid boolean '{allow}'", "use true or false")
+    if disabled:
+        if allow != "false":
+            err(path, "policy.allow_implicit_invocation", "user-invoked skill must not be implicitly invocable", "add 'policy:' then '  allow_implicit_invocation: false'")
+    elif allow == "false":
+        err(path, "policy.allow_implicit_invocation", "model-invocable skill must not disable implicit invocation", "remove policy.allow_implicit_invocation: false")
 
 
 def check_invocation() -> None:
-    for layer, directory in skill_dirs():
+    found_names = {directory.name for _source, directory in skill_dirs()}
+    for removed in REMOVED_SKILL_TREES:
+        tree = REPO_ROOT / "skills" / removed
+        if tree.exists():
+            err(tree, "layout", f"removed skills tree 'skills/{removed}' must not exist", "delete it; generated skills live under skills/{mattpocock,pstack}")
+    for required in sorted(REQUIRED_SKILLS):
+        if required not in found_names:
+            err(REPO_ROOT / "skills", "required", f"required skill '{required}' is missing", f"restore skills/**/{required}/SKILL.md")
+    for source, directory in skill_dirs():
+        name = directory.name
         path = directory / "SKILL.md"
-        if not path.exists():
-            continue
         text = read_text(path)
         data = parse_frontmatter(text, path) or {}
-        disable = str(data.get("disable-model-invocation", "")).strip().lower()
-        if layer == "base":
-            if disable == "true":
-                err(path, "disable-model-invocation", "base skill must stay model-invocable", "remove 'disable-model-invocation: true'")
-            line_count = len(text.splitlines())
-            if line_count > AGENTS_LINE_CAP:
-                err(path, "line-count", f"base SKILL.md has {line_count} lines (cap {AGENTS_LINE_CAP})", "move detail into references/*.md until the cap is met")
-        else:
-            if disable != "true":
-                err(path, "disable-model-invocation", f"{layer} skill must be user-invoked only", "add 'disable-model-invocation: true' to the frontmatter")
-        check_openai(directory / "agents" / "openai.yaml", layer)
+        raw_disable = str(data.get("disable-model-invocation", "")).strip().lower()
+        if raw_disable not in ("", "true", "false"):
+            err(path, "disable-model-invocation", f"invalid boolean '{raw_disable}'", "use true or false")
+        disabled = raw_disable == "true"
+        if name in REQUIRED_AUTO and disabled:
+            err(path, "disable-model-invocation", f"required auto-trigger skill '{name}' must stay model-invocable", "remove 'disable-model-invocation: true'")
+        if source == "mattpocock":
+            expected_disabled = name not in MATTPOCOCK_AUTO
+            if disabled != expected_disabled:
+                expected = "disable-model-invocation: true" if expected_disabled else "model-invocable"
+                err(path, "disable-model-invocation", f"skill '{name}' must keep its upstream trigger policy ({expected})", "restore the upstream trigger flag")
+        if source == "pstack" and not disabled:
+            err(path, "disable-model-invocation", f"pstack skill '{name}' must stay user-invoked", "restore 'disable-model-invocation: true'")
+        check_openai(directory / "agents" / "openai.yaml", disabled)
 
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+REL_REF_RE = re.compile(r"\.\./[A-Za-z0-9_./*<>-]+")
+PLACEHOLDER_RE = re.compile(r"<[^>]+>")
+
+
+def check_relative_references() -> None:
+    for path in sorted((REPO_ROOT / "skills").rglob("*")):
+        if not path.is_file() or path.suffix not in (".md", ".sh", ".yaml", ".yml", ".txt"):
+            continue
+        text = read_text(path)
+        if path.name == "SKILL.md" and "../" in text and PATH_COMPAT_SENTENCE not in text:
+            err(path, "realpath", "skill with '../' references lacks the realpath compatibility footer", "append the standard realpath compatibility sentence")
+        masked = PLACEHOLDER_RE.sub("PLACEHOLDER", text)
+        for lineno, line in enumerate(masked.splitlines(), 1):
+            for match in REL_REF_RE.finditer(line):
+                token = match.group(0).rstrip(".,;:)")
+                if "PLACEHOLDER" in token or "*" in token:
+                    continue
+                clean = token.split("#", 1)[0]
+                target = path.resolve().parent / clean
+                if not target.exists():
+                    err(path, lineno, f"unresolved relative reference '{token}'", "fix the path or add the target relative to this file's real location")
 
 
 def check_links() -> None:
@@ -259,23 +393,24 @@ def check_links() -> None:
                 if clean.startswith("/"):
                     err(path, lineno, f"absolute Markdown link '{target}'", "use a path relative to this file")
                     continue
-                if not (path.parent / clean).exists():
+                if not (path.resolve().parent / clean).exists():
                     err(path, lineno, f"broken relative link '{target}'", f"create the target or fix the path to {clean}")
+    check_relative_references()
 
 
 def check_catalog() -> None:
     seen: dict[str, str] = {}
-    for layer, directory in skill_dirs():
+    for source, directory in skill_dirs():
         name = directory.name
         if name in seen:
-            err(directory, "name", f"skill name '{name}' is duplicated across layers", "rename one directory so all 20 names are globally unique")
+            err(directory, "name", f"skill name '{name}' is duplicated across {seen[name]}/{source}", "rename one directory so every skill name is globally unique")
         else:
-            seen[name] = layer
-    docs = [REPO_ROOT / "README.md", REPO_ROOT / "skills" / "core" / "forge" / "SKILL.md", REPO_ROOT / "upstream" / "README.md"]
-    names = [directory.name for _layer, directory in skill_dirs()]
+            seen[name] = source
+    docs = [REPO_ROOT / "README.md", REPO_ROOT / "upstream" / "README.md"]
+    names = [directory.name for _source, directory in skill_dirs()]
     for path in docs:
         if not path.exists():
-            err(path, "catalog", "catalog document missing", "create the file and list all 20 skills")
+            err(path, "catalog", "catalog document missing", "create the file and list all skills")
             continue
         text = read_text(path)
         for name in names:
@@ -284,14 +419,25 @@ def check_catalog() -> None:
 
 
 def check_neutrality() -> None:
-    for path in sorted((REPO_ROOT / "skills").rglob("*")):
-        if not path.is_file():
+    roots = [REPO_ROOT / "skills", REPO_ROOT / "upstream" / "overlays"]
+    for root in roots:
+        if not root.is_dir():
             continue
-        text = read_text(path)
-        for lineno, line in enumerate(text.splitlines(), 1):
-            for token in BANNED_INVOCATION:
-                if token in line:
-                    err(path, lineno, f"harness-coupled upstream token '{token}'", "replace it with a harness-neutral term such as 'subagent' or 'read-only subagent'")
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or path.suffix in (".png", ".jpg", ".gif"):
+                continue
+            relpath = rel(path)
+            for token in BANNED_TOKENS:
+                if token in relpath:
+                    err(path, "path", f"harness-coupled upstream token '{token}' in path", "rename the file or directory to a harness-neutral term")
+            text = read_text(path)
+            for lineno, line in enumerate(text.splitlines(), 1):
+                for token in BANNED_TOKENS:
+                    if token in line:
+                        err(path, lineno, f"harness-coupled upstream token '{token}'", "replace it with a harness-neutral term")
+                for pattern in BANNED_INVOCATION_REGEX:
+                    if pattern.search(line):
+                        err(path, lineno, f"harness-coupled upstream phrasing '{pattern.pattern}'", "replace it with a harness-neutral term")
 
 
 SKIP_SCAN_DIRS = {".git", ".scratch", "__pycache__", ".cache"}
@@ -405,13 +551,25 @@ def check_privacy() -> None:
 
 
 def check_slop() -> None:
-    targets = [REPO_ROOT / "README.md", REPO_ROOT / "AGENTS.md", REPO_ROOT / "GLOSSARY.md", REPO_ROOT / "upstream" / "README.md"]
-    targets.extend(sorted((REPO_ROOT / "skills").rglob("*.md")))
-    for path in targets:
-        if not path.exists() or path.relative_to(REPO_ROOT) == SLOP_EXEMPT:
+    self_written = [
+        REPO_ROOT / "README.md",
+        REPO_ROOT / "AGENTS.md",
+        REPO_ROOT / "GLOSSARY.md",
+        REPO_ROOT / "upstream" / "README.md",
+    ]
+    overlay_md = sorted((REPO_ROOT / "upstream" / "overlays").glob("*.md")) if (REPO_ROOT / "upstream" / "overlays").is_dir() else []
+    all_skill_md = sorted((REPO_ROOT / "skills").rglob("*.md"))
+    chinese_targets = set(self_written)
+    for path in sorted(chinese_targets | set(all_skill_md) | set(overlay_md)):
+        if not path.exists() or "unslop" in path.name or "unslop" in path.parent.name:
             continue
+        check_cn = path in chinese_targets
         for lineno, line in enumerate(read_text(path).splitlines(), 1):
-            for word in BANNED_SLOP:
+            if check_cn:
+                for word in BANNED_SLOP_CN:
+                    if word in line:
+                        err(path, lineno, f"AI slop phrase '{word}'", "delete the phrase and state the concrete mechanism or number")
+            for word in BANNED_SLOP_EN:
                 if word in line:
                     err(path, lineno, f"AI slop phrase '{word}'", "delete the phrase and state the concrete mechanism or number")
 
@@ -456,6 +614,76 @@ def check_governance() -> None:
             if ident in seen_ids:
                 err(sources, f"[{index}].id", f"duplicate source id '{ident}'", "give every source a unique id")
             seen_ids.add(ident)
+
+    manifest = REPO_ROOT / "upstream" / "manifest.json"
+    if not manifest.exists():
+        err(manifest, "file", "manifest.json missing", "create the declarative upstream adaptation manifest")
+        return
+    try:
+        mdata = json.loads(read_text(manifest))
+    except json.JSONDecodeError as exc:
+        err(manifest, "json", f"invalid JSON ({exc.msg} at line {exc.lineno})", "fix the JSON syntax")
+        return
+    if not isinstance(mdata, dict):
+        err(manifest, "$", "manifest must be a JSON object", "wrap the manifest in an object")
+        return
+    if not isinstance(mdata.get("version"), int):
+        err(manifest, "version", "manifest version must be an integer", "set version: 1")
+    roots = mdata.get("generated_roots")
+    if not isinstance(roots, list) or not roots or not all(isinstance(item, str) and item.strip() for item in roots):
+        err(manifest, "generated_roots", "generated_roots must be a non-empty list of paths", "list every generated root directory")
+    elif "skills/local" in roots:
+        err(manifest, "generated_roots", "skills/local must not be generated", "generate only skills/mattpocock and skills/pstack")
+    overlays = mdata.get("overlays")
+    if not isinstance(overlays, dict):
+        err(manifest, "overlays", "overlays must be a mapping of skill name to overlay file", "declare every deterministic overlay")
+    else:
+        for name, overlay_path in sorted(overlays.items()):
+            if not isinstance(overlay_path, str) or not overlay_path.startswith("upstream/overlays/") or not (REPO_ROOT / overlay_path).is_file():
+                err(manifest, f"overlays.{name}", f"overlay file '{overlay_path}' is missing", "create the overlay under upstream/overlays/")
+            elif not any((REPO_ROOT / "skills" / source / name / "SKILL.md").is_file() for source in SOURCES):
+                err(manifest, f"overlays.{name}", f"overlay target skill '{name}' does not exist", "point the overlay at a generated skill")
+    skills_dir = REPO_ROOT / "skills"
+    if skills_dir.is_dir():
+        unexpected = sorted(child.name for child in skills_dir.iterdir() if child.is_dir() and child.name not in LAYOUT_SOURCES)
+        for name in unexpected:
+            err(skills_dir / name, "layout", f"unexpected skills source directory '{name}'", "keep only skills/mattpocock and skills/pstack")
+    msources = mdata.get("sources")
+    if not isinstance(msources, list) or not msources:
+        err(manifest, "sources", "manifest sources must be a non-empty list", "declare each adapted upstream source")
+        return
+    manifest_ids: set[str] = set()
+    for index, item in enumerate(msources):
+        if not isinstance(item, dict):
+            err(manifest, f"sources[{index}]", "source entry is not an object", "write it as a JSON object")
+            continue
+        ident = item.get("id")
+        if isinstance(ident, str) and ident.strip():
+            manifest_ids.add(ident)
+        else:
+            err(manifest, f"sources[{index}].id", "missing source id", "add the matching sources.json id")
+        if not isinstance(item.get("root"), str) or not item.get("root", "").strip():
+            err(manifest, f"sources[{index}].root", "missing upstream root path", "point root at the cache subdirectory that holds skills")
+        if not isinstance(item.get("from_dirs"), list) or not item.get("from_dirs"):
+            err(manifest, f"sources[{index}].from_dirs", "from_dirs must be a non-empty list", "list upstream skill directories to adapt")
+        if item.get("policy") not in ("lossless", "neutralize"):
+            err(manifest, f"sources[{index}].policy", "unknown adaptation policy", "use lossless or neutralize")
+    if seen_ids and manifest_ids != seen_ids:
+        err(manifest, "sources", f"manifest ids {sorted(manifest_ids)} != sources.json ids {sorted(seen_ids)}", "keep manifest and sources.json in sync")
+
+    lock = REPO_ROOT / "upstream" / "adapt.lock.json"
+    if not lock.exists():
+        err(lock, "file", "adapt.lock.json missing", "run ./scripts/adapt_upstreams.py and commit the lock")
+    else:
+        try:
+            ldata = json.loads(read_text(lock))
+        except json.JSONDecodeError as exc:
+            err(lock, "json", f"invalid JSON ({exc.msg} at line {exc.lineno})", "regenerate the lock file")
+        else:
+            if not isinstance(ldata, dict) or not isinstance(ldata.get("files"), dict):
+                err(lock, "files", "lock must contain a files mapping", "regenerate the lock file")
+            if not isinstance(ldata.get("inputs"), dict) or not ldata.get("inputs"):
+                err(lock, "inputs", "lock must record adapter input hashes", "regenerate the lock file")
 
 
 CHECKS = (

@@ -1,5 +1,0 @@
-interface:
-  display_name: "Architect"
-  short_description: "双草图选型：单状态主人、单标准路径、最小调用面"
-policy:
-  allow_implicit_invocation: false

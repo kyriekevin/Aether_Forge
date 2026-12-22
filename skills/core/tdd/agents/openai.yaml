@@ -1,5 +1,0 @@
-interface:
-  display_name: "TDD"
-  short_description: "在公共 seam 上执行先红后绿的单切片垂直循环"
-policy:
-  allow_implicit_invocation: false
